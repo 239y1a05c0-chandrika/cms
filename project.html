@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare – Clinic Management</title>
+
+<style>
+nav{
+background:pink;
+color:black;
+padding:10px;
+display:flex;
+justify-content:space-between;
+}
+nav a{
+color:black;
+margin:0 8px;
+text-decoration:none;
+cursor:pointer;
+}
+.logo{
+    width:300;
+    height:300;
+    text-align:center;
+}
+section{
+display:none;
+padding:20px;
+}
+.active{
+display:block;
+}
+.card{
+border:1px solid #ccc;
+padding:10px;
+margin:10px 0;
+}
+button{
+background:#0a7c7c;
+color:white;
+border:none;
+padding:6px 12px;
+cursor:pointer;
+}
+input,select,textarea{
+padding:6px;
+width:220px;
+}
+table{
+border-collapse:collapse;
+}
+td,th{
+border:1px solid #999;
+padding:6px;
+}
+footer{
+background:green;
+color:white;
+text-align:center;
+padding:10px;
+}
+</style>
+</head>
+<body>
+    <nav>
+<b>🏥 HealthCare Clinic</b>
+<div>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('doctors')">Doctors</a>
+<a Appointments onclick="showpage('Appointment')">Appointments</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('contact')">Contact</a>
+<a onclick="showpage('login')">Login</a>
+</div>
+</nav>
+
+<div id="home" class="active">
+<h2 style="text-align:center;">Welcome to HealthCare Clinic</h2>
+<img class="center-image" src="https://www.creativefabrica.com/wp-content/uploads/2019/05/Medical-healthy-clinic-logo-concept-by-DEEMKA-STUDIO-1.jpg" alt="vhfghdghdfy" width="300" height="300">
+</div>
+
+<section id="signup">
+<h2>Patient Signup</h2>
+<input id="sname" placeholder="Full Name"><br><br>
+<input id="semail" placeholder="Email"><br><br>
+<input id="sphone" placeholder="Contact Number"><br><br>
+<input id="spass" type="password" placeholder="Password"><br><br>
+<input id="scpass" type="password" placeholder="Confirm Password"><br><br>
+<button onclick="signup()">Signup</button>
+</section>
+
+<section id="login">
+<h2>Patient Login</h2>
+<input id="text" placeholder="Email"><br><br>
+<input id="text" type="password" placeholder="Password"><br><br>
+<button onclick="login()">Login</button>
+<p style="color:#0a7c7c;cursor:pointer" onclick="showPage('signup')">New patient?Signup</p>
+</section>
+
+<section id="doctors">
+<h2>Our Doctors</h2>
+
+<div class="card">
+<b>Dr.Ramesh</b><br>
+Specialization: Cardiology<br>
+Experience: 10 years<br>
+Available: Yes
+</div>
+
+<div class="card">
+<b>Dr.Anitha</b><br>
+Specialization: Gynecology<br>
+Experience: 8 years<br>
+Available: Yes
+</div>
+
+<div class="card">
+<b>Dr.Kumar</b><br>
+Specialization: Orthopedic<br>
+Experience: 12 years<br>
+Available: No
+</div>
+</section>
+
+<section id="appointments">
+<h2>Book Appointment</h2>
+
+<input id="pname" placeholder="Patient Name"><br><br>
+
+<select id="doctor">
+<option>Select Doctor</option>
+<option>Dr. Ramesh</option>
+<option>Dr. Anitha</option>
+<option>Dr. Kumar</option>
+</select><br><br>
+
+<input type="date" id="date"><br><br>
+<input type="time" id="time"><br><br>
+<textarea id="reason" placeholder="Reason"></textarea><br><br>
+
+<button onclick="bookAppointment()">Book</button>
+
+<h3>My Appointments</h3>
+<table>
+<tr>
+<th>Name</th><th>Doctor</th><th>Date</th><th>Time</th><th>Action</th>
+</tr>
+<tbody id="apptList"></tbody>
+</table>
+</section>
+
+<section id="about">
+<h2>About HealthCare Clinic</h2>
+<p>Founded in 2010, HealthCare Clinic provides quality medical services.</p>
+<p>Mission: Affordable & Quality Healthcare</p>
+<p>Services: General, Cardiology, Ortho, Gynecology</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<input placeholder="Name"><br><br>
+<input placeholder="Email"><br><br>
+<textarea placeholder="Message"></textarea><br><br>
+<button onclick="alert('Message sent successfully')">Send</button>
+</section>
+
+<footer>
+HealthCare Clinic, vizag<br>
+Mon–Sat: 9AM – 8PM<br>
+📞 6542842346| ✉  healthcare@gmail.com<br>
+© 2026 HealthCare
+</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function signup(){
+if(spass.value!==scpass.value){
+alert("Password not matching");
+return;
+}
+localStorage.setItem("patient",JSON.stringify({
+name:sname.value,
+email:semail.value,
+phone:sphone.value,
+pass:spass.value
+}));
+alert("Signup successful");
+showPage("login");
+}
+
+function login(){
+let p=JSON.parse(localStorage.getItem("patient"));
+if(p && lemail.value===p.email && lpass.value===p.pass){
+localStorage.setItem("login","yes");
+loginBtn.style.display="none";
+logoutBtn.style.display="inline";
+pname.value=p.name;
+alert("Login successful");
+showPage("home");
+}else{
+alert("Invalid login");
+}
+}
+
+function logout(){
+localStorage.removeItem("login");
+loginBtn.style.display="inline";
+logoutBtn.style.display="none";
+showPage("home");
+}
+
+let appts=JSON.parse(localStorage.getItem("appts"))||[];
+
+function bookAppointment(){
+appts.push({
+name:pname.value,
+doctor:doctor.value,
+date:date.value,
+time:time.value
+});
+localStorage.setItem("appts",JSON.stringify(appts));
+alert("Appointment booked");
+}
+
+function loadAppts(){
+apptList.innerHTML="";
+appts.forEach((a,i)=>{
+apptList.innerHTML+=`
+<tr>
+<td>${a.name}</td>
+<td>${a.doctor}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td><button onclick="cancel(${i})">Cancel</button></td>
+</tr>`;
+});
+}
+
+function cancel(i){
+appts.splice(i,1);
+localStorage.setItem("appts",JSON.stringify(appts));
+}
+
+setInterval(loadAppts,1000);
+</script>
+
+
+</body>
+</html>
